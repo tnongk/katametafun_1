@@ -1,0 +1,15 @@
+% katametafun-error: midpoint argument 1 requires Point, got Vector
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  extern def midpoint(expr point a, point b) : point;
+  vector displacement;
+  point A, center;
+  displacement := vector(10, 20);
+  A := point(0, 0);
+  center := midpoint(displacement, A);
+\stopMPt
+
+\stoptext

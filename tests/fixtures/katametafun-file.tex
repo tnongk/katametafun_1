@@ -1,0 +1,10 @@
+\usemodule[katametafun]
+\processMPtfile{katametafun-file-a.mp}
+\processMPtfile{katametafun-file-b.mp}
+\starttext
+\startTEXpage[offset=0pt]
+\startMPcode
+  draw fileA -- fileB;
+\stopMPcode
+\stopTEXpage
+\stoptext

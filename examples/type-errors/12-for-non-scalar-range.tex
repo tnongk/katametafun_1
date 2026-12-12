@@ -1,0 +1,14 @@
+% katametafun-error: for range requires Scalar, got Length
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  length width;
+  width := 1cm;
+  for i = 1cm upto width:
+    draw origin -- point(i, 0);
+  endfor;
+\stopMPt
+
+\stoptext

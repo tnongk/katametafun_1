@@ -1,0 +1,12 @@
+% katametafun-error: fill requires ClosedPath, got Path
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  path routes[];
+  routes[1] := point(0, 0) -- point(1, 0);
+  fill routes[1];
+\stopMPt
+
+\stoptext

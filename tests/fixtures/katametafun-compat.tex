@@ -1,0 +1,70 @@
+\usemodule[katametafun]
+
+\starttext
+
+% Unmodified MetaFun from the official manual
+% (metafun-examples.tex, "Simple drawings" / spring).
+\startMPcode
+  vardef spring (expr a, b, w, h, n) =
+    pair vec ; path pat ; numeric len ; numeric ang ;
+    vec := (b-a) ;
+    pat := for i=1 upto n-1: (if odd(i):-fi w/2,i)--endfor (0,n) ;
+    pat := (0,0)--(0,h)-- pat shifted (0,h)--(0,n+h)--(0,n+2h) ;
+    len := (xpart vec ++ ypart vec)/(n+2h) ;
+    ang := -90+angle(vec) ;
+    ( pat yscaled len rotatedaround(origin,ang) shifted a )
+  enddef ;
+
+  z1 = (+2cm,0) ; z2 = (0,+2cm) ;
+  z3 = (-2cm,0) ; z4 = (0,-2cm) ;
+
+  pickup pencircle scaled 1.5pt ;
+  drawoptions (withcolor .625red) ;
+
+  draw spring (z1, z2, .75cm, 2, 10) ; draw z1 -- 1.5 z1 ;
+  draw spring (z2, z3, .75cm, 2,  9) ; draw z2 -- 1.1 z2 ;
+  draw spring (z3, z4, .75cm, 2,  8) ; draw z3 -- 1.5 z3 ;
+  draw spring (z4, z1, .75cm, 2,  7) ; draw z4 -- 1.1 z4 ;
+\stopMPcode
+
+% The same figure with typed anchors. The MetaFun-only implementation stays
+% untyped, while its interface and calls are checked.
+\startMPt
+  point A, B, C, D;
+
+  A = point(2cm, 0cm);
+  B = point(0cm, 2cm);
+  C = point(-2cm, 0cm);
+  D = point(0cm, -2cm);
+
+  untyped {
+    vardef spring (expr a, b, w, h, n) =
+      pair vec ; path pat ; numeric len ; numeric ang ;
+      vec := (b-a) ;
+      pat := for i=1 upto n-1: (if odd(i):-fi w/2,i)--endfor (0,n) ;
+      pat := (0,0)--(0,h)-- pat shifted (0,h)--(0,n+h)--(0,n+2h) ;
+      len := (xpart vec ++ ypart vec)/(n+2h) ;
+      ang := -90+angle(vec) ;
+      ( pat yscaled len rotatedaround(origin,ang) shifted a )
+    enddef ;
+
+    pickup pencircle scaled 1.5pt ;
+    drawoptions (withcolor .625red) ;
+  }
+
+  extern def spring(
+    expr point a, point b, length w, scalar h, scalar n
+  ) : path;
+
+  draw spring(A, B, .75cm, 2, 10);
+  draw spring(B, C, .75cm, 2,  9);
+  draw spring(C, D, .75cm, 2,  8);
+  draw spring(D, A, .75cm, 2,  7);
+
+  draw A -- unchecked point { 1.5 A };
+  draw B -- unchecked point { 1.1 B };
+  draw C -- unchecked point { 1.5 C };
+  draw D -- unchecked point { 1.1 D };
+\stopMPt
+
+\stoptext

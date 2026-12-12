@@ -1,0 +1,13 @@
+% katametafun-error: cannot assign Path to ClosedPath
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  closedpath shape;
+  shape := unchecked path {
+    fullcircle
+  };
+\stopMPt
+
+\stoptext

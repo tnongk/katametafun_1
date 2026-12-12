@@ -1,0 +1,23 @@
+\usemodule[katametafun]
+
+\starttext
+
+\startTEXpage[offset=0pt]
+\startMPt
+untyped {
+  begingroup;
+    save marker;
+    save percent, dollar, command;
+    path marker;
+    string percent, dollar, command;
+    percent := "%";
+    dollar := "$";
+    command := "\frac";
+    marker := fullcircle scaled 40;
+    draw marker;
+  endgroup;
+}
+\stopMPt
+\stopTEXpage
+
+\stoptext

@@ -1,0 +1,11 @@
+% katametafun-error: tension is only allowed with ..
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  path marks;
+  marks := for i = 1 upto 3: (i, 0) -- tension 1 .. endfor (0, 0);
+\stopMPt
+
+\stoptext

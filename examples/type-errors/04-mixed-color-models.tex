@@ -1,0 +1,14 @@
+% katametafun-error: Color + CmykColor is undefined
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  color ink;
+  cmykcolor plate;
+  ink := color(0.8, 0.1, 0.1);
+  plate := cmykcolor(0.1, 0.4, 0.7, 0);
+  ink := ink + plate;
+\stopMPt
+
+\stoptext

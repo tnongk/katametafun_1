@@ -1,0 +1,29 @@
+\startmodule[katametafun]
+
+\registerctxluafile{t-katametafun}{}
+
+\unprotect
+
+\newcount\c_katametafun_start_line
+\permanent\protected\def\processMPtfile#1%
+  {\clf_katametafunprocessfile{#1}}
+
+\definebuffer[katametafun][\c!strip=\v!no,\c!define=\v!no]
+
+\permanent\protected\def\startMPt
+  {\global\c_katametafun_start_line\numexpr\inputlineno+1\relax
+   \grabbufferdata
+     [katametafun]%
+     [katametafun]%
+     [\csstring\startMPt]%
+     [\csstring\stopMPt]}
+
+\permanent\protected\def\stopMPt
+  {\clf_katametafunprocessbuffer
+     {katametafun}%
+     \c_katametafun_start_line
+     {\jobname.tex}}
+
+\protect
+
+\stopmodule

@@ -1,0 +1,14 @@
+% katametafun-error: if condition requires Boolean, got Length
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  length width;
+  width := 1cm;
+  if width:
+    draw fullcircle;
+  fi;
+\stopMPt
+
+\stoptext

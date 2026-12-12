@@ -1,0 +1,235 @@
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  point A, B;
+  point C;
+  point D;
+  point path_sample;
+  vector v;
+  vector unit_direction;
+  vector path_tangent;
+  length marker_size;
+  length segment_length;
+  angle turn;
+  angle segment_angle;
+  path segment;
+  closedpath marker;
+  closedpath outline;
+  path curve;
+  path frame;
+  path linked;
+  path path_slice;
+  closedpath segment_frame;
+  pen stroke;
+  transform placement;
+  picture badge;
+  color ink;
+  color accent;
+  color route_ink;
+  cmykcolor plate;
+  文字列型 音名;
+  量型 嬰数;
+  図型 音標, 配置音標;
+  点型 原点, 日本語終点, 点・終点, 点😀;
+  path polyline;
+  closedpath ringlet;
+  path zigzag;
+  path spline;
+  向量型 移動量;
+  skalaro oblo;
+  punkto origino;
+  vektoro transsxovo;
+  boolean geometry_ready;
+  真偽型 path_is_short;
+  scalar tick;
+  scalar values[];
+  scalar grid[][];
+  point kmz1;
+  point kmnode.kmstart, kmnode.kmstop;
+  point kmz1r;
+  picture subpicture;
+  closedpath dir_ring;
+  color palette[];
+  point corner[];
+  path routes[];
+  pen strokes[];
+  closedpath shapes[];
+  scalar blend;
+  color mix;
+
+  def connect(expr point from_point, point to_point) : path =
+    from_point -- to_point
+  enddef;
+
+  def both(expr boolean left, boolean right) : boolean =
+    left and right
+  enddef;
+
+  def home : point = point(0, 0) enddef;
+
+  primarydef scalar a avg scalar b : scalar =
+    (a + b) / 2
+  enddef;
+
+  def mark(expr closedpath shape) =
+    fill shape withcolor plate;
+  enddef;
+
+  vardef offset(expr point p, vector v) : point =
+    point q;
+    q := p + v;
+    q
+  enddef;
+
+  A = home;
+  B := point(100, 40);
+  C := point(5mm, 10mm);
+  marker_size := 8mm;
+  turn := 15deg;
+  v := B - A;
+  unit_direction := unitvector v;
+  segment_angle := angle v;
+  D := offset(A, v);
+  A := A + vector(0, 20);
+  segment := connect(A, B);
+  segment_length := arclength segment;
+  geometry_ready := both(segment_length > 0mm, true);
+  path_is_short := (segment_length < 200mm) and not false;
+  segment_frame := boundingbox segment;
+  outline := A -- B -- C -- cycle;
+  outline := outline xscaled 1.1 yscaled .9 slanted .1;
+  curve := A{dir turn} .. B .. point(40mm, 25mm) .. cycle;
+  linked := segment -- curve;
+  marker := fullcircle scaled marker_size;
+  stroke := pencircle scaled 1pt;
+  placement := identity scaled 1.2 rotated turn shifted vector(10mm, 5mm);
+  v := v rotated turn;
+  segment := segment transformed placement;
+  path_sample := point .5 of segment;
+  path_tangent := direction .5 of segment;
+  path_slice := subpath (0, 2) of marker;
+  marker := marker transformed placement;
+  stroke := stroke transformed placement;
+  ink := color(0.1, 0.45, 0.2);
+  accent := darkred;
+  plate := cmykcolor(0.15, 0.4, 0.7, 0);
+  accent := 0.5 * accent;
+  ink := ink + accent;
+  plate := 0.8 * plate;
+  嬰数 := 2;
+  音名 := "$\sharp^{" & decimal 嬰数 & "}$";
+  音標 := textext(音名);
+  配置音標 := thelabel.top(音名, point(75, 65));
+  原点 := 点型(10, 10);
+  移動量 := 向量型(20, 15);
+  origino := punkto(0, 0);
+  transsxovo := vektoro(5, 5);
+  oblo := 2;
+  draw origino -- (origino + transsxovo) withcolor accent;
+  日本語終点 := 原点 + 移動量;
+  点・終点 := 日本語終点;
+  点😀 := 点・終点;
+  accent := (0.5 avg 1) * accent;
+  route_ink := if path_is_short: ink else: darkgreen fi;
+  tick := 5;
+  values[1] := 1;
+  values[3] := 3;
+  values[5] := 5;
+  grid[1][1] := 0;
+  grid[1][2] := 4;
+  draw point(grid[1][1], 0) -- point(grid[1][2], 0) withcolor accent;
+  kmz1 := point(0, 0);
+  kmnode.kmstart := point(12, 4);
+  kmnode.kmstop := kmnode.kmstart + vector(18, 0);
+  kmz1r := kmnode.kmstop + vector(6, 4);
+  for i = 1, 3, 5:
+    draw kmz1 -- point(i * values[i], 0) withcolor route_ink;
+  endfor;
+  dir_ring := for i = 1 upto 3: point(i, 0){dir 90deg} .. endfor cycle;
+  palette[1] := red;
+  palette[2] := blue;
+  blend := 0.5;
+  mix := blend[palette[1], palette[2]];
+  corner[1] := point(0, 0);
+  corner[2] := point(80, 10);
+  routes[1] := segment;
+  strokes[1] := stroke;
+  shapes[1] := marker;
+  draw routes[1] withpen strokes[1];
+  fill shapes[1] withcolor accent;
+  plate := plate / 2;
+  for i = 1 upto tick:
+    if geometry_ready:
+      draw point(0, 0) -- point(i, 0) withcolor route_ink;
+    else:
+      draw point(0, 0) -- point(i, 0);
+    fi;
+  endfor;
+  for i = tick downto 1:
+    draw point(0, 0) -- point(0, i) withcolor accent;
+  endfor;
+  for i = 1 step 2 until tick:
+    draw point(0, 0) -- point(i, i) withcolor darkgreen;
+  endfor;
+  polyline := for i = 1 upto tick: (i, 0)-- endfor (0, 0);
+  ringlet := for i = 1 upto 3: point(i, 0)-- endfor cycle;
+  zigzag := for i = 1 upto tick: (if odd(i): - fi i, 0)-- endfor (0, 0);
+  spline := for i = 1 upto tick: (i, 0){dir 90deg} .. tension 1 .. endfor (0, 0);
+  badge := image(
+    if geometry_ready:
+      fill marker withcolor accent;
+      if path_is_short:
+        draw segment withpen stroke withcolor ink;
+      else:
+        draw segment withcolor darkgreen;
+      fi;
+    elseif path_is_short:
+      draw segment withcolor darkred;
+    else:
+      draw segment;
+    fi;
+  );
+  for subpicture within badge:
+    draw subpicture withcolor darkgreen;
+  endfor;
+  badge := badge shifted vector(5mm, 0mm);
+  frame := boundingbox badge;
+
+  draw segment withpen stroke withcolor route_ink withtransparency("normal", 0.5);
+  draw path_slice dashed evenly withcolor darkred;
+  draw path_sample -- (path_sample + path_tangent) withcolor darkgreen;
+  mark(outline);
+  draw corner[1] -- corner[2] withcolor mix;
+  draw curve withpen stroke withcolor ink dashed dashpattern(on 2pt off 1pt) scaled 1.1;
+  draw linked withpen stroke withcolor ink withopacity 0.75;
+  fill marker withcolor accent withtransparency(1, 0.4);
+  fill marker withpen stroke;
+  drawarrow segment withpen stroke withcolor darkgreen dashed withdots;
+  outline := segment -- point(80, 10){dir 90deg} .. cycle;
+  draw badge withcolor black;
+  draw frame;
+  draw segment_frame;
+  draw 音標 shifted vector(65, 60);
+  draw 配置音標;
+  label.bot(音名, point(90, 20));
+  draw 原点 -- 日本語終点 withcolor darkred;
+  draw 点・終点 -- 点😀 withcolor darkgreen;
+  draw kmnode.kmstart -- kmnode.kmstop withcolor darkred;
+  draw kmz1 -- kmz1r withcolor darkgreen;
+  draw polyline withcolor darkred;
+  draw ringlet withcolor darkgreen;
+  draw zigzag withcolor accent;
+  draw spline withcolor ink;
+  draw dir_ring withcolor darkred;
+  draw segment withpen stroke withcolor route_ink dashed evenly withopacity 0.75;
+
+  untyped {
+    showhashentry "点・終点";
+    showhashentry "点😀";
+    drawarrow origin -- v withpen pencircle scaled 1pt;
+  }
+\stopMPt
+
+\stoptext

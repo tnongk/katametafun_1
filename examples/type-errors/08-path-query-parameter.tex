@@ -1,0 +1,13 @@
+% katametafun-error: point parameter requires Scalar, got Length
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  path route;
+  point sample;
+  route := point(0, 0) -- point(40, 20);
+  sample := point 1cm of route;
+\stopMPt
+
+\stoptext

@@ -1,0 +1,32 @@
+\startluacode
+local report = logs.reporter("katametafun", "boundary")
+local original_graphic_base_pass = metapost.graphic_base_pass
+
+metapost.graphic_base_pass = function(specification)
+  local data = specification.data
+  local transformed, replacements = data:gsub("TYPED_COLOR", "darkblue")
+  specification.data = transformed
+  report(
+    "data-type=%s, bytes=%i, replacements=%i, tex-line=%i",
+    type(data),
+    type(data) == "string" and #data or -1,
+    replacements,
+    tex.inputlineno
+  )
+  return original_graphic_base_pass(specification)
+end
+\stopluacode
+
+\starttext
+
+\startMPcode
+  numeric typed_probe;
+  showhashentry "typed_probe";
+  showproperty typed_probe;
+  typed_probe := 42;
+  showhashentry "typed_probe";
+  showproperty typed_probe;
+  draw fullsquare scaled 2cm withcolor TYPED_COLOR;
+\stopMPcode
+
+\stoptext

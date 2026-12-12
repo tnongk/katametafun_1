@@ -1,0 +1,11 @@
+% katametafun-error: expression-form for fragment requires Point or Path, got Scalar
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  path marks;
+  marks := for i = 1 upto 3: i-- endfor point(0, 0);
+\stopMPt
+
+\stoptext

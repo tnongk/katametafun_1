@@ -1,0 +1,12 @@
+% katametafun-error: withtransparency and withopacity may not be combined
+\usemodule[katametafun]
+
+\starttext
+
+\startMPt
+  path route;
+  route := (0, 0) -- (10, 0);
+  draw route withopacity 0.5 withtransparency(1, 0.5);
+\stopMPt
+
+\stoptext
