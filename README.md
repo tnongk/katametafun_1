@@ -1,14 +1,14 @@
 # かたメタファン
 
 **失敗作です。** 当初は MetaPost の構文も含めて静的に検査しようとしましたが、実装は点・向量・長さ・角度などの精密型の検査と型消去が中心になってしまいました。
-後継は、[かたメタファン其二](https://github.com/tnongk/katametafun2) です。
+後継は、[かたメタファン其二](https://github.com/tnongk/katametafun_2) です。
 
 型で堅めた MetaFun 。
 LuaMetaTeX 上の MetaFun に、Lua 前処理による型付き層を追加する企画です。
 
 以下、人工知能が書いています。
 
-[![Unit tests](https://github.com/tnongk/katametafun/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/tnongk/katametafun/actions/workflows/unit-tests.yml)
+[![Unit tests](https://github.com/tnongk/katametafun_1/actions/workflows/unit-tests.yml/badge.svg)](https://github.com/tnongk/katametafun_1/actions/workflows/unit-tests.yml)
 
 ## 関連企画との比較
 
